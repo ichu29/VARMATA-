@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Love Surprise ❤️</title>
+
+<style>
+body{
+  font-family:Arial;
+  text-align:center;
+  background:#ffe6f0;
+  padding:20px;
+  margin:0;
+}
+
+.section{display:none;}
+.active{display:block;}
+
+button{
+  padding:14px 25px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+  min-width:120px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+  max-width:480px;
+  margin:20px auto;
+  word-wrap: break-word;
+}
+
+#letterText{
+  font-size:18px;
+  color:#ff0066;
+  min-height:60px;
+  font-weight:bold;
+  text-align:left;
+  white-space:pre-wrap; /* preserves line breaks */
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 500px) {
+  .card{
+    width: 90%;
+    padding:15px;
+  }
+  button{
+    width:80%;
+    font-size:18px;
+    padding:12px 0;
+  }
+  video{
+    width:100%;
+    max-width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music (autoplay muted) -->
+<audio id="bgMusic" autoplay loop muted>
+  <source src="1.mp3" type="audio/mp3">
+</audio>
+
+<h1>🐰 Happy Valentine’s Day my love 🤍</h1>
+
+<!-- 💌 LOVE LETTER -->
+<div id="letter" class="section active card">
+<h2>💌 A Special Love Letter💌</h2>
+<p id="letterText"></p>
+<button onclick="show('game1')">Start Games ❤️</button>
+</div>
+
+<!-- GAME 1 -->
+<div id="game1" class="section card">
+<h2>💌 Love Quiz</h2>
+<p>Best relationship value?</p>
+<button onclick="nextGame(2)">Trust ❤️</button>
+<button onclick="wrong(1)">Money 💰</button>
+<p id="r1"></p>
+</div>
+
+<!-- GAME 2 -->
+<div id="game2" class="section card">
+<h2>😂 Emoji Guess</h2>
+<p>Type this emoji 😘</p>
+<input id="emoji" style="font-size:18px; padding:8px; width:60%;">
+<br>
+<button onclick="checkEmoji()">Submit</button>
+<p id="r2"></p>
+</div>
+
+<!-- GAME 3 -->
+<div id="game3" class="section card">
+<h2>🎯 Lucky Number</h2>
+<p>Guess number 1-3</p>
+<input type="number" id="num" style="font-size:18px; padding:8px; width:60%;">
+<br>
+<button onclick="checkNum()">Submit</button>
+<p id="r3"></p>
+</div>
+
+<!-- GAME 4 -->
+<div id="game4" class="section card">
+<h2>💘 Final Choice</h2>
+<p>Pick the real love heart</p>
+<button onclick="finish()">❤️</button>
+<button onclick="wrong(4)">💔</button>
+<p id="r4"></p>
+</div>
+
+<!-- FINAL VIDEO -->
+<div id="final" class="section card">
+<h2>💍Final Surprise🤍</h2>
+<video id="finalVideo" controls>
+  <source src="MATA.mp4" type="video/mp4">
+</video>
+</div>
+
+<script>
+let secret=Math.floor(Math.random()*3)+1;
+
+// 💌 Multi-line love letter
+let letter=`Happy Valentine’s Day my love 🤍🐰
+You are my safe place, my biggest happiness, and my favorite person in this whole world. Every moment with you feels special, and every day I thank God for sending you into my life. Thank you for loving me, caring for me, and standing by me even when I’m difficult 🥺
+
+With you, I can be my true self — crazy, childish, emotional, everything 🥺 And still you love me the same. You make my bad days better, my good days perfect, and my life so much more beautiful 🤍🐰
+
+I don’t know what I did to deserve you, but I promise to love you, support you, annoy you, and stand beside you always 😌 You are not just my boyfriend… you are my best friend, my comfort, my home 🫶
+
+I love you more than words can explain — today, tomorrow, forever, and in every lifetime 💍✨🐰🤍`;
+
+let i=0;
+
+// typing effect with line breaks
+function typeLetter(){
+  if(i<letter.length){
+    document.getElementById("letterText").innerHTML += letter.charAt(i) === "\n" ? "<br>" : letter.charAt(i);
+    i++;
+    setTimeout(typeLetter,40);
+  }
+}
+typeLetter();
+
+// 🎵 Handle music autoplay + unmute on first click
+let music=document.getElementById("bgMusic");
+let firstClick=false;
+
+// unmute music on first user interaction
+document.addEventListener("click",()=>{
+    if(!firstClick){
+        music.muted=false;
+        music.play();
+        firstClick=true;
+    }
+},{once:true}); // ensures it only runs once
+
+function show(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function nextGame(next){
+  document.getElementById("r1").innerText="Correct ❤️";
+  setTimeout(()=>show("game"+next),1000);
+}
+
+function wrong(g){
+  document.getElementById("r"+g).innerText="Wrong 😅 try again";
+}
+
+function checkEmoji(){
+  if(document.getElementById("emoji").value=="😘"){
+    document.getElementById("r2").innerText="Nice 😍";
+    setTimeout(()=>show("game3"),1000);
+  }else{wrong(2);}
+}
+
+function checkNum(){
+  if(document.getElementById("num").value==secret){
+    document.getElementById("r3").innerText="Lucky 🎉";
+    setTimeout(()=>show("game4"),1000);
+  }else{wrong(3);}
+}
+
+function finish(){
+  document.getElementById("r4").innerText="Unlocked 💖";
+  setTimeout(()=>show("final"),1000);
+}
+
+// 🎵 Stop music when video plays
+let video=document.getElementById("finalVideo");
+
+video.addEventListener("play",()=>{
+  music.pause();
+});
+</script>
+
+</body>
+</html>
